@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Premium, affordable websites for businesses, portfolios, and landing pages.">
+  <title>PixelNest Studio | Premium Affordable Websites</title>
+  <style>
+    :root {
+      --bg: #080908;
+      --bg-soft: #10110f;
+      --panel: rgba(255, 255, 255, 0.065);
+      --panel-strong: rgba(255, 255, 255, 0.095);
+      --line: rgba(255, 255, 255, 0.13);
+      --line-strong: rgba(255, 255, 255, 0.22);
+      --text: #f7f3ea;
+      --muted: #b9b2a3;
+      --muted-2: #8f887b;
+      --gold: #d8b76e;
+      --gold-2: #f1dfad;
+      --teal: #53d6c4;
+      --rose: #e28b8b;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+      --radius: 8px;
+      --max-width: 1160px;
+      --header-height: 76px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-height) + 22px);
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        linear-gradient(115deg, rgba(216, 183, 110, 0.08), transparent 30%),
+        linear-gradient(250deg, rgba(83, 214, 196, 0.07), transparent 34%),
+        linear-gradient(180deg, #070807 0%, #0b0c0a 45%, #090a09 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      content: "";
+      background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.72), transparent 84%);
+    }
+
+    body::after {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      content: "";
+      background: linear-gradient(180deg, transparent 0%, rgba(8, 9, 8, 0.62) 68%, #080908 100%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(100% - 40px, var(--max-width));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      min-height: var(--header-height);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(8, 9, 8, 0.74);
+      backdrop-filter: blur(18px);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: var(--header-height);
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: max-content;
+      font-weight: 750;
+      letter-spacing: 0;
+    }
+
+    .logo-mark {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(145deg, rgba(216, 183, 110, 0.26), rgba(83, 214, 196, 0.11)),
+        rgba(255, 255, 255, 0.05);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .logo-mark.large {
+      width: min(360px, 100%);
+      height: 168px;
+      margin-bottom: 6px;
+      overflow: visible;
+      border-color: transparent;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .logo-image {
+      display: none;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
+    }
+
+    .logo-mark.large .logo-image {
+      padding: 0;
+    }
+
+    .logo-mark.has-logo .logo-image {
+      display: block;
+    }
+
+    .logo-mark.has-logo .logo-fallback {
+      display: none;
+    }
+
+    .logo-fallback {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      height: 100%;
+      color: var(--gold-2);
+      font-size: 0.74rem;
+      font-weight: 850;
+      letter-spacing: 0.02em;
+    }
+
+    .logo-mark.large .logo-fallback {
+      font-size: 1rem;
+    }
+
+    .brand-text {
+      display: grid;
+      line-height: 1.05;
+    }
+
+    .brand-text span:first-child {
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .brand-text span:last-child {
+      margin-top: 4px;
+      color: var(--muted-2);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 0 12px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 650;
+      transition: color 220ms var(--ease);
+    }
+
+    .nav-link::after {
+      position: absolute;
+      right: 12px;
+      bottom: 6px;
+      left: 12px;
+      height: 1px;
+      content: "";
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 240ms var(--ease);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-cta {
+      min-height: 40px;
+      padding: 0 16px;
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .menu-toggle-lines,
+    .menu-toggle-lines::before,
+    .menu-toggle-lines::after {
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 20px;
+      background: currentColor;
+      transition: transform 240ms var(--ease), opacity 240ms var(--ease);
+    }
+
+    .menu-toggle-lines {
+      position: relative;
+    }
+
+    .menu-toggle-lines::before,
+    .menu-toggle-lines::after {
+      position: absolute;
+      left: 0;
+      content: "";
+    }
+
+    .menu-toggle-lines::before {
+      top: -6px;
+    }
+
+    .menu-toggle-lines::after {
+      top: 6px;
+    }
+
+    .menu-open .menu-toggle-lines {
+      transform: rotate(45deg);
+    }
+
+    .menu-open .menu-toggle-lines::before {
+      transform: translateY(6px) rotate(90deg);
+    }
+
+    .menu-open .menu-toggle-lines::after {
+      transform: translateY(-6px);
+      opacity: 0;
+    }
+
+    .btn {
+      position: relative;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.07);
+      font-weight: 760;
+      letter-spacing: 0;
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.22);
+      transition: transform 220ms var(--ease), border-color 220ms var(--ease), background 220ms var(--ease), box-shadow 220ms var(--ease);
+    }
+
+    .btn::after {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+      transform: translateX(-120%);
+      transition: transform 560ms var(--ease);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(216, 183, 110, 0.38);
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 58px rgba(0, 0, 0, 0.34);
+    }
+
+    .btn:hover::after {
+      transform: translateX(120%);
+    }
+
+    .btn-primary {
+      border-color: rgba(216, 183, 110, 0.55);
+      color: #11120f;
+      background: linear-gradient(135deg, var(--gold-2), var(--gold));
+      box-shadow: 0 18px 55px rgba(216, 183, 110, 0.2);
+    }
+
+    .btn-primary:hover {
+      color: #11120f;
+      background: linear-gradient(135deg, #fff0bf, #d6b05f);
+    }
+
+    .btn-whatsapp {
+      border-color: rgba(83, 214, 196, 0.34);
+    }
+
+    .btn-whatsapp .btn-icon {
+      color: var(--teal);
+    }
+
+    .btn-instagram {
+      border-color: rgba(226, 139, 139, 0.34);
+    }
+
+    .btn-instagram .btn-icon {
+      color: var(--rose);
+    }
+
+    .btn-icon {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .section {
+      padding: 104px 0;
+    }
+
+    .section-header {
+      display: grid;
+      max-width: 720px;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold-2);
+      font-size: 0.78rem;
+      font-weight: 780;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    .eyebrow::before {
+      width: 34px;
+      height: 1px;
+      content: "";
+      background: currentColor;
+      opacity: 0.72;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 920px;
+      font-size: clamp(3.1rem, 8vw, 7.3rem);
+      font-weight: 850;
+    }
+
+    h2 {
+      font-size: clamp(2.1rem, 4.8vw, 4.25rem);
+      font-weight: 830;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .lead {
+      max-width: 740px;
+      color: var(--muted);
+      font-size: clamp(1.02rem, 1.7vw, 1.2rem);
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: calc(100vh - var(--header-height));
+      align-items: center;
+      padding: 72px 0 86px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      position: absolute;
+      inset: 4% 0 auto 0;
+      height: 70%;
+      pointer-events: none;
+      content: "";
+      background:
+        linear-gradient(110deg, rgba(216, 183, 110, 0.12), transparent 42%),
+        linear-gradient(290deg, rgba(83, 214, 196, 0.1), transparent 38%);
+      filter: blur(20px);
+      opacity: 0.85;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+      align-items: center;
+      gap: 44px;
+    }
+
+    .hero-copy {
+      display: grid;
+      gap: 24px;
+    }
+
+    .hero h1 span {
+      color: transparent;
+      background: linear-gradient(135deg, #fff8df 0%, var(--gold) 48%, var(--teal) 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .hero-proof {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+      max-width: 680px;
+    }
+
+    .proof-item {
+      min-height: 96px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(12px);
+    }
+
+    .proof-number {
+      display: flex;
+      align-items: baseline;
+      gap: 2px;
+      color: var(--text);
+      font-size: 1.65rem;
+      font-weight: 850;
+      line-height: 1;
+    }
+
+    .proof-label {
+      margin-top: 8px;
+      color: var(--muted-2);
+      font-size: 0.86rem;
+      line-height: 1.35;
+    }
+
+    .hero-panel {
+      position: relative;
+      min-height: 560px;
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.095), rgba(255, 255, 255, 0.035)),
+        rgba(255, 255, 255, 0.04);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      transform-style: preserve-3d;
+      animation: panelFloat 6.8s var(--ease) infinite;
+    }
+
+    .hero-panel-inner {
+      display: grid;
+      min-height: 524px;
+      align-content: space-between;
+      gap: 22px;
+      padding: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(150deg, rgba(10, 11, 10, 0.86), rgba(18, 18, 15, 0.76)),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 72px);
+    }
+
+    .hero-panel-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .project-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 32px;
+      padding: 0 11px;
+      border: 1px solid rgba(83, 214, 196, 0.28);
+      border-radius: var(--radius);
+      color: var(--teal);
+      background: rgba(83, 214, 196, 0.08);
+      font-size: 0.8rem;
+      font-weight: 760;
+    }
+
+    .project-chip::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      content: "";
+      background: currentColor;
+      box-shadow: 0 0 18px currentColor;
+    }
+
+    .mock-browser {
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: var(--radius);
+      background: #11120f;
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.38);
+    }
+
+    .browser-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .browser-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--rose);
+    }
+
+    .browser-dot:nth-child(2) {
+      background: var(--gold);
+    }
+
+    .browser-dot:nth-child(3) {
+      background: var(--teal);
+    }
+
+    .browser-page {
+      display: grid;
+      gap: 18px;
+      min-height: 270px;
+      padding: 22px;
+      background:
+        linear-gradient(135deg, rgba(216, 183, 110, 0.2), transparent 34%),
+        linear-gradient(225deg, rgba(83, 214, 196, 0.12), transparent 36%),
+        #0c0d0b;
+    }
+
+    .mock-hero-line {
+      width: 76%;
+      height: 28px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.96), rgba(216,183,110,0.78));
+    }
+
+    .mock-text-line {
+      height: 10px;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.15);
+    }
+
+    .mock-text-line.short {
+      width: 56%;
+    }
+
+    .mock-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .mock-card {
+      min-height: 104px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .mock-card:nth-child(2) {
+      background:
+        linear-gradient(135deg, rgba(83, 214, 196, 0.2), rgba(216, 183, 110, 0.1)),
+        rgba(255, 255, 255, 0.07);
+    }
+
+    .build-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .build-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .build-icon {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius);
+      color: #11120f;
+      background: var(--gold);
+      font-weight: 900;
+    }
+
+    .build-row strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.9rem;
+      line-height: 1.2;
+    }
+
+    .build-row span {
+      color: var(--muted-2);
+      font-size: 0.78rem;
+    }
+
+    .build-status {
+      color: var(--teal);
+      font-size: 0.78rem;
+      font-weight: 760;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 26px;
+      left: 50%;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 52px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      transform: translateX(-50%);
+      opacity: 0.72;
+    }
+
+    .scroll-cue::before {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      content: "";
+      background: var(--gold);
+      animation: scrollDot 1.8s var(--ease) infinite;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      align-items: start;
+      gap: 44px;
+    }
+
+    .about-card {
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: 0 20px 70px rgba(0, 0, 0, 0.23);
+    }
+
+    .about-card p {
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .about-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 22px;
+      list-style: none;
+    }
+
+    .about-list li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      color: var(--muted);
+    }
+
+    .check {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius);
+      color: #11120f;
+      background: var(--teal);
+      font-size: 0.8rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .process-stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .process-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 18px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.052);
+      transition: transform 240ms var(--ease), border-color 240ms var(--ease), background 240ms var(--ease);
+    }
+
+    .process-item:hover {
+      transform: translateY(-4px);
+      border-color: rgba(216, 183, 110, 0.34);
+      background: rgba(255, 255, 255, 0.075);
+    }
+
+    .process-number {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(216, 183, 110, 0.34);
+      border-radius: var(--radius);
+      color: var(--gold-2);
+      background: rgba(216, 183, 110, 0.09);
+      font-weight: 850;
+    }
+
+    .process-item p {
+      margin-top: 6px;
+      color: var(--muted);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .price-card {
+      position: relative;
+      display: grid;
+      gap: 22px;
+      min-height: 440px;
+      padding: 26px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.24);
+      transition: transform 260ms var(--ease), border-color 260ms var(--ease), background 260ms var(--ease);
+    }
+
+    .price-card::before {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 3px;
+      content: "";
+      background: linear-gradient(90deg, var(--gold), var(--teal));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 300ms var(--ease);
+    }
+
+    .price-card:hover,
+    .price-card.featured {
+      transform: translateY(-6px);
+      border-color: rgba(216, 183, 110, 0.36);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .price-card:hover::before,
+    .price-card.featured::before {
+      transform: scaleX(1);
+    }
+
+    .popular {
+      display: inline-flex;
+      width: fit-content;
+      min-height: 30px;
+      align-items: center;
+      padding: 0 10px;
+      border: 1px solid rgba(83, 214, 196, 0.32);
+      border-radius: var(--radius);
+      color: var(--teal);
+      background: rgba(83, 214, 196, 0.08);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .price-head {
+      display: grid;
+      gap: 10px;
+    }
+
+    .price-head p {
+      color: var(--muted);
+    }
+
+    .price {
+      color: var(--text);
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      font-weight: 880;
+      line-height: 1;
+    }
+
+    .price small {
+      color: var(--muted-2);
+      font-size: 0.9rem;
+      font-weight: 650;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 12px;
+      margin-top: auto;
+      list-style: none;
+    }
+
+    .feature-list li {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .feature-list .mini-check {
+      color: var(--teal);
+      font-weight: 900;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .work-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.055);
+      transition: transform 260ms var(--ease), border-color 260ms var(--ease), background 260ms var(--ease);
+    }
+
+    .work-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(83, 214, 196, 0.34);
+      background: rgba(255, 255, 255, 0.078);
+    }
+
+    .work-visual {
+      position: relative;
+      display: grid;
+      min-height: 224px;
+      align-items: end;
+      padding: 16px;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      background:
+        linear-gradient(135deg, rgba(216, 183, 110, 0.19), transparent 42%),
+        linear-gradient(245deg, rgba(83, 214, 196, 0.14), transparent 44%),
+        #10110f;
+    }
+
+    .work-visual::before {
+      position: absolute;
+      inset: 18px;
+      content: "";
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.7) 0 32%, transparent 32% 100%) 20px 24px / 150px 12px no-repeat,
+        linear-gradient(90deg, rgba(255,255,255,0.16) 0 100%) 20px 54px / 210px 8px no-repeat,
+        linear-gradient(90deg, rgba(255,255,255,0.11) 0 100%) 20px 74px / 150px 8px no-repeat,
+        linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.03));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .work-visual::after {
+      position: absolute;
+      right: 34px;
+      bottom: 34px;
+      width: 104px;
+      height: 76px;
+      content: "";
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(83, 214, 196, 0.28), rgba(216, 183, 110, 0.2)),
+        rgba(255,255,255,0.06);
+    }
+
+    .work-tag {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      width: fit-content;
+      min-height: 30px;
+      align-items: center;
+      padding: 0 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius);
+      color: var(--gold-2);
+      background: rgba(8, 9, 8, 0.72);
+      font-size: 0.78rem;
+      font-weight: 760;
+      backdrop-filter: blur(12px);
+    }
+
+    .work-body {
+      display: grid;
+      gap: 10px;
+      padding: 22px;
+    }
+
+    .work-body p {
+      color: var(--muted);
+    }
+
+    .work-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      min-height: 28px;
+      align-items: center;
+      padding: 0 9px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius);
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.045);
+      font-size: 0.78rem;
+      font-weight: 650;
+    }
+
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .faq-aside {
+      position: sticky;
+      top: calc(var(--header-height) + 24px);
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.055);
+    }
+
+    .faq-aside p {
+      margin-top: 12px;
+      color: var(--muted);
+    }
+
+    .accordion {
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.055);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 18px;
+      width: 100%;
+      padding: 20px 22px;
+      color: var(--text);
+      background: transparent;
+      text-align: left;
+      font-weight: 780;
+    }
+
+    .faq-icon {
+      position: relative;
+      width: 18px;
+      height: 18px;
+    }
+
+    .faq-icon::before,
+    .faq-icon::after {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 16px;
+      height: 2px;
+      border-radius: 20px;
+      content: "";
+      background: var(--gold);
+      transform: translate(-50%, -50%);
+      transition: transform 220ms var(--ease);
+    }
+
+    .faq-icon::after {
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+
+    .faq-item.open .faq-icon::after {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      color: var(--muted);
+      transition: max-height 300ms var(--ease);
+    }
+
+    .faq-answer p {
+      padding: 0 22px 20px;
+    }
+
+    .contact-shell {
+      position: relative;
+      overflow: hidden;
+      padding: 42px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(216, 183, 110, 0.13), transparent 42%),
+        linear-gradient(245deg, rgba(83, 214, 196, 0.1), transparent 44%),
+        rgba(255, 255, 255, 0.06);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .contact-actions {
+      display: grid;
+      gap: 12px;
+      min-width: 260px;
+    }
+
+    .contact-note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .contact-note strong {
+      color: var(--text);
+      font-weight: 780;
+    }
+
+    .site-footer {
+      padding: 34px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--muted-2);
+      background: rgba(0, 0, 0, 0.18);
+    }
+
+    .footer-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.92rem;
+    }
+
+    .footer-links a {
+      transition: color 200ms var(--ease);
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 700ms var(--ease), transform 700ms var(--ease);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-copy > *,
+    .hero-panel {
+      opacity: 0;
+      animation: enterUp 800ms var(--ease) forwards;
+    }
+
+    .hero-copy .logo-mark {
+      animation-delay: 60ms;
+    }
+
+    .hero-copy .eyebrow {
+      animation-delay: 110ms;
+    }
+
+    .hero-copy h1 {
+      animation-delay: 170ms;
+    }
+
+    .hero-copy .lead {
+      animation-delay: 230ms;
+    }
+
+    .hero-actions {
+      animation-delay: 290ms;
+    }
+
+    .hero-proof {
+      animation-delay: 350ms;
+    }
+
+    .hero-panel {
+      animation-delay: 260ms;
+    }
+
+    @keyframes enterUp {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes panelFloat {
+      0%,
+      100% {
+        transform: translateY(0) rotateX(0deg) rotateY(0deg);
+      }
+      50% {
+        transform: translateY(-10px) rotateX(1.2deg) rotateY(-1.2deg);
+      }
+    }
+
+    @keyframes scrollDot {
+      0% {
+        transform: translateY(-11px);
+        opacity: 0;
+      }
+      35%,
+      70% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(11px);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 980px) {
+      :root {
+        --header-height: 70px;
+      }
+
+      .container {
+        width: min(100% - 32px, var(--max-width));
+      }
+
+      .nav-links {
+        position: fixed;
+        top: var(--header-height);
+        right: 16px;
+        left: 16px;
+        display: grid;
+        gap: 4px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: rgba(10, 11, 10, 0.94);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(18px);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition: opacity 220ms var(--ease), transform 220ms var(--ease);
+      }
+
+      .menu-open .nav-links {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .nav-link,
+      .nav-cta {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .nav-cta {
+        margin-top: 4px;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 56px;
+      }
+
+      .hero-grid,
+      .about-grid,
+      .faq-layout,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-panel {
+        min-height: auto;
+      }
+
+      .hero-panel-inner {
+        min-height: 500px;
+      }
+
+      .pricing-grid,
+      .showcase-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .faq-aside {
+        position: static;
+      }
+
+      .contact-actions {
+        min-width: 0;
+      }
+
+      .footer-grid {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .section {
+        padding: 78px 0;
+      }
+
+      .brand-text span:last-child {
+        display: none;
+      }
+
+      .hero-proof {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions,
+      .btn {
+        width: 100%;
+      }
+
+      .hero-panel-inner {
+        min-height: auto;
+        padding: 18px;
+      }
+
+      .hero-panel-top {
+        display: grid;
+      }
+
+      .browser-page {
+        min-height: 230px;
+        padding: 18px;
+      }
+
+      .mock-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mock-card {
+        min-height: 74px;
+      }
+
+      .build-row {
+        grid-template-columns: auto 1fr;
+      }
+
+      .build-status {
+        grid-column: 2;
+      }
+
+      .about-card,
+      .process-item,
+      .price-card,
+      .contact-shell {
+        padding: 20px;
+      }
+
+      .process-item {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-shell {
+        margin-inline: -2px;
+      }
+
+      .faq-question {
+        padding: 18px;
+      }
+
+      .faq-answer p {
+        padding: 0 18px 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- PixelNest Studio contact details and logo are configured in SITE_CONFIG near the bottom of this file. -->
+
+  <header class="site-header" id="top">
+    <div class="container">
+      <nav class="navbar" aria-label="Primary navigation">
+        <a class="brand" href="#home" aria-label="Go to homepage">
+          <span class="logo-mark" data-logo-slot="compact">
+            <img class="logo-image" data-logo-image alt="Brand logo">
+            <span class="logo-fallback">PN</span>
+          </span>
+          <span class="brand-text">
+            <span>PixelNest Studio</span>
+            <span>Web Design</span>
+          </span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+          <span class="menu-toggle-lines" aria-hidden="true"></span>
+        </button>
+
+        <ul class="nav-links" id="navMenu">
+          <li><a class="nav-link active" href="#home">Home</a></li>
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#services">Pricing</a></li>
+          <li><a class="nav-link" href="#work">Work</a></li>
+          <li><a class="nav-link" href="#faq">FAQ</a></li>
+          <li><a class="btn btn-primary nav-cta" href="#contact">Start Project</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="logo-mark large" data-logo-slot="wordmark">
+            <img class="logo-image" data-logo-image alt="Brand logo">
+            <span class="logo-fallback">PixelNest Studio</span>
+          </span>
+
+          <p class="eyebrow">Affordable custom websites</p>
+          <h1 id="hero-title">Clean websites that make your brand feel <span>premium.</span></h1>
+          <p class="lead">
+            I design and build modern websites for businesses, portfolios, and landing pages with clear messaging, polished visuals, and a smooth experience on every screen.
+          </p>
+
+          <div class="hero-actions" aria-label="Main actions">
+            <a class="btn btn-primary" href="#contact">Start Project</a>
+            <a class="btn btn-whatsapp" data-whatsapp-link href="https://wa.me/918171119384" target="_blank" rel="noopener">
+              <span class="btn-icon" aria-hidden="true">WA</span>
+              Message on WhatsApp
+            </a>
+          </div>
+
+          <div class="hero-proof" aria-label="Quick highlights">
+            <div class="proof-item">
+              <div class="proof-number"><span data-counter="3">0</span></div>
+              <p class="proof-label">Website packages for different goals</p>
+            </div>
+            <div class="proof-item">
+              <div class="proof-number"><span data-counter="7">0</span><span>+</span></div>
+              <p class="proof-label">Days for a focused first preview</p>
+            </div>
+            <div class="proof-item">
+              <div class="proof-number"><span data-counter="100">0</span><span>%</span></div>
+              <p class="proof-label">Custom layouts built around your brand</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Website preview">
+          <div class="hero-panel-inner">
+            <div class="hero-panel-top">
+              <div>
+                <p class="eyebrow">Live project flow</p>
+                <h3>From idea to launch-ready website.</h3>
+              </div>
+              <span class="project-chip">Available</span>
+            </div>
+
+            <div class="mock-browser" aria-hidden="true">
+              <div class="browser-top">
+                <span class="browser-dot"></span>
+                <span class="browser-dot"></span>
+                <span class="browser-dot"></span>
+              </div>
+              <div class="browser-page">
+                <span class="mock-hero-line"></span>
+                <span class="mock-text-line"></span>
+                <span class="mock-text-line short"></span>
+                <div class="mock-grid">
+                  <span class="mock-card"></span>
+                  <span class="mock-card"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="build-list">
+              <div class="build-row">
+                <span class="build-icon" aria-hidden="true">1</span>
+                <span>
+                  <strong>Plan the structure</strong>
+                  <span>Pages, sections, content flow</span>
+                </span>
+                <span class="build-status">Clear</span>
+              </div>
+              <div class="build-row">
+                <span class="build-icon" aria-hidden="true">2</span>
+                <span>
+                  <strong>Design the experience</strong>
+                  <span>Modern layout, colors, spacing</span>
+                </span>
+                <span class="build-status">Polished</span>
+              </div>
+              <div class="build-row">
+                <span class="build-icon" aria-hidden="true">3</span>
+                <span>
+                  <strong>Build and launch</strong>
+                  <span>Responsive, fast, deploy-ready</span>
+                </span>
+                <span class="build-status">Ready</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <span class="scroll-cue" aria-hidden="true"></span>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="section-header reveal">
+          <p class="eyebrow">About me</p>
+          <h2 id="about-title">A focused beginner with a professional process.</h2>
+          <p class="lead">
+            I am building my web design and development business with one simple promise: give every client a website that looks sharp, feels trustworthy, and stays affordable.
+          </p>
+        </div>
+
+        <div class="about-card reveal">
+          <h3>What I bring to your project</h3>
+          <p>
+            I create custom websites for small businesses, personal brands, creators, and service providers who need a clean online presence without overcomplicating the process.
+          </p>
+          <ul class="about-list">
+            <li>
+              <span class="check" aria-hidden="true">✓</span>
+              <span>Clean designs that make your offer easy to understand.</span>
+            </li>
+            <li>
+              <span class="check" aria-hidden="true">✓</span>
+              <span>Responsive layouts for mobile, tablet, and desktop.</span>
+            </li>
+            <li>
+              <span class="check" aria-hidden="true">✓</span>
+              <span>Simple communication, honest pricing, and custom work.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container" style="margin-top: 34px;">
+        <div class="process-stack">
+          <article class="process-item reveal">
+            <span class="process-number">01</span>
+            <div>
+              <h3>Understand the goal</h3>
+              <p>We start with your business, audience, service, and the action you want visitors to take.</p>
+            </div>
+          </article>
+          <article class="process-item reveal">
+            <span class="process-number">02</span>
+            <div>
+              <h3>Design with clarity</h3>
+              <p>I create a clean structure with strong sections, refined spacing, and a premium visual style.</p>
+            </div>
+          </article>
+          <article class="process-item reveal">
+            <span class="process-number">03</span>
+            <div>
+              <h3>Build for real users</h3>
+              <p>The final website is responsive, easy to edit, and ready to deploy or share with clients.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Services and pricing</p>
+          <h2 id="services-title">Moderate pricing for websites that feel custom.</h2>
+          <p class="lead">
+            Choose a package based on what you need right now. Every option includes a polished layout, mobile-friendly build, and professional presentation.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card reveal">
+            <div class="price-head">
+              <h3>Landing Page</h3>
+              <p>A focused single-page website for campaigns, launches, creators, or simple service offers.</p>
+            </div>
+            <div class="price">&#8377;2,499</div>
+            <ul class="feature-list">
+              <li><span class="mini-check">✓</span><span>One premium landing page</span></li>
+              <li><span class="mini-check">✓</span><span>Hero, services, proof, FAQ, contact</span></li>
+              <li><span class="mini-check">✓</span><span>Mobile responsive design</span></li>
+              <li><span class="mini-check">✓</span><span>CTA buttons for leads</span></li>
+            </ul>
+            <a class="btn btn-primary" href="#contact">Start Project</a>
+          </article>
+
+          <article class="price-card featured reveal">
+            <span class="popular">Most requested</span>
+            <div class="price-head">
+              <h3>Business Website</h3>
+              <p>A professional online presence for local businesses, service providers, and growing brands.</p>
+            </div>
+            <div class="price">&#8377;6,999</div>
+            <ul class="feature-list">
+              <li><span class="mini-check">✓</span><span>Multi-section business website</span></li>
+              <li><span class="mini-check">✓</span><span>About, services, showcase, FAQ, contact</span></li>
+              <li><span class="mini-check">✓</span><span>WhatsApp and Instagram integration</span></li>
+              <li><span class="mini-check">✓</span><span>Clean structure for trust and leads</span></li>
+            </ul>
+            <a class="btn btn-primary" href="#contact">Start Project</a>
+          </article>
+
+          <article class="price-card reveal">
+            <div class="price-head">
+              <h3>Custom Premium</h3>
+              <p>A higher-polish website with custom sections, stronger visuals, and a more refined experience.</p>
+            </div>
+            <div class="price">&#8377;12,999</div>
+            <ul class="feature-list">
+              <li><span class="mini-check">✓</span><span>Custom premium page structure</span></li>
+              <li><span class="mini-check">✓</span><span>Advanced animations and interactions</span></li>
+              <li><span class="mini-check">✓</span><span>Portfolio, product, or brand storytelling</span></li>
+              <li><span class="mini-check">✓</span><span>Launch-ready single-file delivery</span></li>
+            </ul>
+            <a class="btn btn-primary" href="#contact">Start Project</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Portfolio showcase</p>
+          <h2 id="work-title">Website concepts made for real client needs.</h2>
+          <p class="lead">
+            These sample directions show the kind of clean, conversion-focused work I can build for businesses, portfolios, and landing pages.
+          </p>
+        </div>
+
+        <div class="showcase-grid">
+          <article class="work-card reveal">
+            <div class="work-visual">
+              <span class="work-tag">Business Website</span>
+            </div>
+            <div class="work-body">
+              <h3>Local Service Brand</h3>
+              <p>A trustworthy service website with clear packages, strong call-to-action buttons, and mobile-first contact flow.</p>
+              <div class="work-meta">
+                <span class="pill">Responsive</span>
+                <span class="pill">Lead focused</span>
+                <span class="pill">Clean copy</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card reveal">
+            <div class="work-visual">
+              <span class="work-tag">Portfolio</span>
+            </div>
+            <div class="work-body">
+              <h3>Creator Portfolio</h3>
+              <p>A polished personal brand page with project cards, about section, social links, and a simple contact path.</p>
+              <div class="work-meta">
+                <span class="pill">Premium feel</span>
+                <span class="pill">Showcase cards</span>
+                <span class="pill">Fast load</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card reveal">
+            <div class="work-visual">
+              <span class="work-tag">Landing Page</span>
+            </div>
+            <div class="work-body">
+              <h3>Launch Campaign</h3>
+              <p>A sharp single-page landing experience for offers, products, bookings, events, and client enquiries.</p>
+              <div class="work-meta">
+                <span class="pill">Hero CTA</span>
+                <span class="pill">FAQ</span>
+                <span class="pill">WhatsApp leads</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-layout">
+        <aside class="faq-aside reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Simple answers before we begin.</h2>
+          <p>
+            I keep the process clear so you know what you are paying for, what I need from you, and how the project moves forward.
+          </p>
+        </aside>
+
+        <div class="accordion reveal" data-accordion>
+          <article class="faq-item open">
+            <button class="faq-question" type="button" aria-expanded="true">
+              <span>What kind of websites do you build?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>I build websites for businesses, portfolios, landing pages, service brands, creators, and simple online presences that need to look professional and convert visitors.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>Will the website work on mobile?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. Every website is designed to work cleanly on mobile, tablet, and desktop so your visitors get a smooth experience on any device.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>What do you need from me to start?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>I need your business name, logo, content or basic details, service list, contact links, and any design references you like. If you do not have everything ready, I can help structure it.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>Can you make changes after the first preview?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. The project includes a clear review step where we refine the text, sections, layout, and details before the final delivery.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>Is hosting or domain included?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>The listed prices cover design and development. Hosting and domain costs are separate, but I can guide you on the easiest way to publish the website.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-shell reveal">
+          <div class="contact-grid">
+            <div>
+              <p class="eyebrow">Contact</p>
+              <h2 id="contact-title">Ready to build a clean website for your brand?</h2>
+              <p class="lead" style="margin-top: 18px;">
+                Send a quick message with your website idea, business type, and preferred package. I will help you shape it into a professional web presence.
+              </p>
+              <p class="contact-note">
+                Connect on Instagram <strong data-instagram-label>@_pixelnest.studio</strong> or WhatsApp <strong data-whatsapp-label>8171119384</strong>.
+              </p>
+            </div>
+
+            <div class="contact-actions" aria-label="Contact links">
+              <a class="btn btn-whatsapp" data-whatsapp-link href="https://wa.me/918171119384" target="_blank" rel="noopener">
+                <span class="btn-icon" aria-hidden="true">WA</span>
+                Message on WhatsApp
+              </a>
+              <a class="btn btn-instagram" data-instagram-link href="https://www.instagram.com/_pixelnest.studio?utm_source=qr&igsh=cXZzbTNmN3BhaXdo" target="_blank" rel="noopener">
+                <span class="btn-icon" aria-hidden="true">IG</span>
+                Follow on Instagram
+              </a>
+              <a class="btn" href="#services">View Pricing</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <a class="brand" href="#home" aria-label="Go to homepage">
+        <span class="logo-mark" data-logo-slot="compact">
+          <img class="logo-image" data-logo-image alt="Brand logo">
+          <span class="logo-fallback">PN</span>
+        </span>
+        <span class="brand-text">
+          <span>PixelNest Studio</span>
+          <span>Web Design</span>
+        </span>
+      </a>
+
+      <div class="footer-links">
+        <a data-instagram-link href="https://www.instagram.com/_pixelnest.studio?utm_source=qr&igsh=cXZzbTNmN3BhaXdo" target="_blank" rel="noopener">Instagram</a>
+        <a data-whatsapp-link href="https://wa.me/918171119384" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="#contact">Start Project</a>
+      </div>
+
+      <p>&copy; <span data-year></span> PixelNest Studio. Built for clean digital presence.</p>
+    </div>
+  </footer>
+
+  <script>
+    /*
+      EDIT HERE:
+      PixelNest Studio details are already added below.
+      If you later export your exact logo as a file, replace logoIcon/logoWordmark with "logo.png" or a base64 data image URL.
+    */
+    const LOGO_ICON_SVG = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PixelNest Studio icon">
+        <defs>
+          <linearGradient id="pnBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1bb4ff"/>
+            <stop offset="100%" stop-color="#0752d8"/>
+          </linearGradient>
+          <linearGradient id="pnPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2314a8"/>
+            <stop offset="100%" stop-color="#7627f0"/>
+          </linearGradient>
+          <linearGradient id="pnWhite" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#dbe3ff"/>
+          </linearGradient>
+          <filter id="pnShadow" x="-20%" y="-20%" width="140%" height="150%">
+            <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000000" flood-opacity="0.42"/>
+          </filter>
+        </defs>
+        <rect width="512" height="512" fill="transparent"/>
+        <g filter="url(#pnShadow)">
+          <rect x="134" y="128" width="94" height="68" rx="2" fill="url(#pnBlue)"/>
+          <path d="M234 128h14l94 94h-96l-12-12z" fill="url(#pnBlue)"/>
+          <rect x="342" y="148" width="58" height="74" rx="2" fill="url(#pnWhite)"/>
+          <rect x="134" y="202" width="70" height="70" rx="2" fill="url(#pnBlue)"/>
+          <path d="M210 202h58l92 92v58h-58l-92-92z" fill="url(#pnPurple)"/>
+          <rect x="304" y="202" width="96" height="150" rx="2" fill="url(#pnPurple)"/>
+        </g>
+      </svg>
+    `;
+
+    const LOGO_WORDMARK_SVG = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-label="PixelNest Studio logo">
+        <defs>
+          <linearGradient id="pnBlueWord" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1bb4ff"/>
+            <stop offset="100%" stop-color="#0752d8"/>
+          </linearGradient>
+          <linearGradient id="pnPurpleWord" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2416a9"/>
+            <stop offset="100%" stop-color="#7828ef"/>
+          </linearGradient>
+          <linearGradient id="pnWhiteWord" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#dde4ff"/>
+          </linearGradient>
+          <filter id="pnSoftShadow" x="-20%" y="-20%" width="140%" height="150%">
+            <feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#000000" flood-opacity="0.36"/>
+          </filter>
+        </defs>
+        <rect width="900" height="420" fill="transparent"/>
+        <g transform="translate(362 36) scale(0.72)" filter="url(#pnSoftShadow)">
+          <rect x="0" y="0" width="94" height="68" rx="2" fill="url(#pnBlueWord)"/>
+          <path d="M100 0h14l94 94h-96l-12-12z" fill="url(#pnBlueWord)"/>
+          <rect x="208" y="20" width="58" height="74" rx="2" fill="url(#pnWhiteWord)"/>
+          <rect x="0" y="74" width="70" height="70" rx="2" fill="url(#pnBlueWord)"/>
+          <path d="M76 74h58l92 92v58h-58l-92-92z" fill="url(#pnPurpleWord)"/>
+          <rect x="170" y="74" width="96" height="150" rx="2" fill="url(#pnPurpleWord)"/>
+        </g>
+        <text x="184" y="268" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="92" font-weight="500" letter-spacing="0">Pixel</text>
+        <text x="482" y="268" fill="#118df4" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="92" font-weight="500" letter-spacing="0">Nest</text>
+        <text x="338" y="342" fill="#f4f7ff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="33" font-weight="500" letter-spacing="28">STUDIO</text>
+      </svg>
+    `;
+
+    const svgToDataUri = (svg) => "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg.trim());
+
+    const SITE_CONFIG = {
+      logoIcon: svgToDataUri(LOGO_ICON_SVG),
+      logoWordmark: svgToDataUri(LOGO_WORDMARK_SVG),
+      instagramHandle: "_pixelnest.studio",
+      instagramUrl: "https://www.instagram.com/_pixelnest.studio?utm_source=qr&igsh=cXZzbTNmN3BhaXdo",
+      whatsappNumber: "918171119384",
+      whatsappDisplay: "8171119384"
+    };
+
+    const navRoot = document.querySelector(".site-header");
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelectorAll(".nav-link, .nav-cta");
+    const sections = document.querySelectorAll("main section[id]");
+    const revealItems = document.querySelectorAll(".reveal");
+    const counters = document.querySelectorAll("[data-counter]");
+    const faqItems = document.querySelectorAll(".faq-item");
+
+    function setEditableContent() {
+      const instagramLabel = SITE_CONFIG.instagramHandle.startsWith("@") ? SITE_CONFIG.instagramHandle : "@" + SITE_CONFIG.instagramHandle;
+      const instagramUrl = SITE_CONFIG.instagramUrl;
+      const message = encodeURIComponent("Hi, I want to start a website project.");
+      const whatsappUrl = "https://wa.me/" + SITE_CONFIG.whatsappNumber + "?text=" + message;
+
+      document.querySelectorAll("[data-year]").forEach((item) => {
+        item.textContent = new Date().getFullYear();
+      });
+
+      document.querySelectorAll("[data-instagram-label]").forEach((item) => {
+        item.textContent = instagramLabel;
+      });
+
+      document.querySelectorAll("[data-whatsapp-label]").forEach((item) => {
+        item.textContent = SITE_CONFIG.whatsappDisplay;
+      });
+
+      document.querySelectorAll("[data-instagram-link]").forEach((link) => {
+        link.href = instagramUrl;
+      });
+
+      document.querySelectorAll("[data-whatsapp-link]").forEach((link) => {
+        link.href = whatsappUrl;
+      });
+
+      document.querySelectorAll("[data-logo-slot]").forEach((slot) => {
+        const image = slot.querySelector("[data-logo-image]");
+        const logoType = slot.dataset.logoSlot === "wordmark" ? "logoWordmark" : "logoIcon";
+        image.src = SITE_CONFIG[logoType];
+        slot.classList.add("has-logo");
+      });
+    }
+
+    function toggleMenu() {
+      const isOpen = navRoot.classList.toggle("menu-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+    }
+
+    menuToggle.addEventListener("click", toggleMenu);
+
+    navLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        navRoot.classList.remove("menu-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open menu");
+      });
+    });
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.16
+    });
+
+    revealItems.forEach((item) => revealObserver.observe(item));
+
+    function animateCounter(counter) {
+      const target = Number(counter.dataset.counter);
+      const duration = 1300;
+      const start = performance.now();
+
+      function update(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        counter.textContent = Math.round(target * eased);
+
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        }
+      }
+
+      requestAnimationFrame(update);
+    }
+
+    const counterObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.45
+    });
+
+    counters.forEach((counter) => counterObserver.observe(counter));
+
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          document.querySelectorAll(".nav-link").forEach((link) => link.classList.remove("active"));
+          const activeLink = document.querySelector('.nav-link[href="#' + entry.target.id + '"]');
+          if (activeLink) activeLink.classList.add("active");
+        }
+      });
+    }, {
+      rootMargin: "-42% 0px -52% 0px",
+      threshold: 0
+    });
+
+    sections.forEach((section) => navObserver.observe(section));
+
+    function setFaqHeight(item) {
+      const answer = item.querySelector(".faq-answer");
+      answer.style.maxHeight = item.classList.contains("open") ? answer.scrollHeight + "px" : "0px";
+    }
+
+    faqItems.forEach((item) => {
+      const button = item.querySelector(".faq-question");
+      setFaqHeight(item);
+
+      button.addEventListener("click", () => {
+        const isOpen = item.classList.contains("open");
+
+        faqItems.forEach((otherItem) => {
+          otherItem.classList.remove("open");
+          otherItem.querySelector(".faq-question").setAttribute("aria-expanded", "false");
+          setFaqHeight(otherItem);
+        });
+
+        if (!isOpen) {
+          item.classList.add("open");
+          button.setAttribute("aria-expanded", "true");
+          setFaqHeight(item);
+        }
+      });
+    });
+
+    window.addEventListener("resize", () => {
+      faqItems.forEach(setFaqHeight);
+    });
+
+    setEditableContent();
+  </script>
+</body>
+</html>
